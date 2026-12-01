@@ -15,6 +15,7 @@ use League\Container\ServiceProvider\ServiceProviderInterface;
  *   $stack->add(new HttpBrick())
  *       ->builder()
  *       ->setRoutes([...])
+ *       ->withCaptureRouteName()
  *       ->withFormRequests();
  */
 final class HttpBrick implements BindableBrickInterface

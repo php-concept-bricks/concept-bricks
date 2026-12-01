@@ -21,6 +21,8 @@ final class HttpOptions
 
     private bool $formRequests = false;
 
+    private bool $captureRouteName = false;
+
     /** @var MiddlewareInterface|Closure(ContainerInterface): mixed|null */
     private MiddlewareInterface|Closure|null $notFoundMiddleware = null;
 
@@ -77,6 +79,16 @@ final class HttpOptions
     public function setFormRequests(bool $formRequests): void
     {
         $this->formRequests = $formRequests;
+    }
+
+    public function captureRouteName(): bool
+    {
+        return $this->captureRouteName;
+    }
+
+    public function setCaptureRouteName(bool $captureRouteName): void
+    {
+        $this->captureRouteName = $captureRouteName;
     }
 
     /**

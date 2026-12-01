@@ -42,6 +42,16 @@ final class HttpBuilder
     }
 
     /**
+     * Opt-in: put matched route name on the request for UrlHelper::currentRoute().
+     */
+    public function withCaptureRouteName(): self
+    {
+        $this->options->setCaptureRouteName(true);
+
+        return $this;
+    }
+
+    /**
      * Opt-in form request resolving. Makes HTTP depend on the validation
      * capability, which must be enabled via ConceptStack::addValidation().
      */

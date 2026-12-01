@@ -13,6 +13,7 @@ use Concept\Extensions\CastingValinor\Routing\TypedRouteParameterArgumentResolve
 use Concept\Extensions\FormRequest\Contracts\FormRequestFactoryInterface;
 use Concept\Extensions\FormRequest\Routing\FormRequestArgumentResolver;
 use Concept\Extensions\Http\HttpServiceProvider;
+use Concept\Extensions\Http\Routing\CaptureRouteNameInterceptor;
 use Closure;
 use League\Container\DefinitionContainerInterface;
 use League\Container\ServiceProvider\AbstractServiceProvider;
@@ -96,6 +97,10 @@ final class HttpStackProvider extends AbstractServiceProvider implements Bootabl
     private function normalizeInterceptors(): array
     {
         $normalized = [];
+
+        if ($this->options->captureRouteName()) {
+            $normalized[] = new CaptureRouteNameInterceptor();
+        }
 
         foreach ($this->options->interceptors() as $interceptorEntry) {
             $normalized[] = $this->normalizeInterceptorEntry($interceptorEntry);
