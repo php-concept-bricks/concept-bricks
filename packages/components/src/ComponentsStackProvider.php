@@ -7,6 +7,7 @@ use Concept\Extensions\Components\Commands\ComponentListCommand;
 use Concept\Extensions\Components\Commands\ComponentPublishAssetsCommand;
 use Concept\Extensions\Components\ComponentRegistry;
 use Concept\Extensions\Components\ComponentsServiceProvider;
+use Concept\Extensions\ConsoleSymfony\Support\LazyCommandFactory;
 use Concept\Extensions\DatabaseEloquent\Registries\MigrationRegistry;
 use Concept\Extensions\DatabaseEloquent\Registries\SeederRegistry;
 use Concept\Extensions\View\Registry\ViewRegistry;
@@ -54,8 +55,9 @@ final class ComponentsStackProvider extends AbstractServiceProvider implements B
                     $console->addCommand(new ComponentListCommand($registry));
                     $console->addCommand(new ComponentPublishAssetsCommand($registry));
 
+                    $commands = new LazyCommandFactory($container);
                     foreach ($registry->commands() as $commandClass) {
-                        $console->addCommand(ContainerDependency::get($container, $commandClass));
+                        $console->addCommand($commands->create($commandClass));
                     }
                 }
                 : null,
